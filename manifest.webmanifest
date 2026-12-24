@@ -1,0 +1,1 @@
+{"name": "صندوق الكنيسة", "short_name": "صندوق الكنيسة", "description": "أمين صندوق الكنيسة: وارد ومصروف وصافي حالي ودائن ومدين وسعر الدولار", "lang": "ar", "dir": "rtl", "start_url": ".", "display": "standalone", "background_color": "#182240", "theme_color": "#182240", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}

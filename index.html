@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#182240">
+<title>صندوق الكنيسة — أمين الصندوق: وارد ومصروف وصافي ودائن ومدين</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<style>
+:root{--navy:#182240;--navy2:#232f57;--gold:#c9a227;--gold2:#e8c85a;--bg:#f6f3ea;--card:#fffdf7;--ink:#22263a;--muted:#6b7086;--line:#e7dfc8;--red:#b3261e;--redbg:#fdecea;--green:#1e7a46;--greenbg:#e9f6ee;--amber:#9a6a00;--amberbg:#fdf3d7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:20px 16px 16px;text-align:center;border-bottom:4px solid var(--gold)}
+header .ic{font-size:36px;line-height:1}
+header h1{margin:4px 0 2px;font-size:28px}
+header p{margin:0;color:#d8dcf0;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:12px}
+.monthbar button{background:var(--navy);color:var(--gold2);border:none;border-radius:10px;padding:8px 14px;font-size:16px;cursor:pointer;font-family:inherit}
+.monthbar .m{font-size:18px;font-weight:700;color:var(--navy);text-align:center}
+.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.sum .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;box-shadow:0 2px 7px rgba(24,34,64,.06)}
+.sum .lbl{font-size:13px;color:var(--muted)}
+.sum .val{font-size:19px;font-weight:800;color:var(--navy);word-break:break-word}
+.sum .val.in{color:var(--green)} .sum .val.out{color:var(--red)}
+.sum .sub{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px}
+.navcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 13px;cursor:pointer;text-align:right;font-family:inherit;color:var(--ink);box-shadow:0 2px 7px rgba(24,34,64,.06)}
+.navcard:active{transform:scale(.98)}
+.navcard .ic{font-size:30px;line-height:1.2}
+.navcard .t{font-size:18px;font-weight:700;margin-top:4px;color:var(--navy)}
+.navcard .s{font-size:13px;color:var(--muted);line-height:1.55}
+.alert{border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:15px}
+.alert.amber{background:var(--amberbg);border:1px solid #ecd28a;color:#5c4300}
+.alert.red{background:var(--redbg);border:1px solid #f2b8b3;color:#7a1712}
+.alert.green{background:var(--greenbg);border:1px solid #a9d8bc;color:#14532d}
+.back{background:var(--navy);color:var(--gold2);border:none;border-radius:12px;padding:10px 18px;font-size:16px;cursor:pointer;font-family:inherit;margin:6px 0 12px}
+h2.page{font-size:24px;margin:2px 0 10px;color:var(--navy)}
+.addbtn{display:block;width:100%;background:linear-gradient(160deg,var(--navy),var(--navy2));color:var(--gold2);border:none;border-radius:16px;padding:15px;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;margin:12px 0}
+.search{width:100%;padding:13px 15px;font-size:16px;border:2px solid var(--gold);border-radius:14px;background:#fff;color:var(--ink);outline:none;margin-bottom:10px;font-family:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--gold);background:#fff;color:var(--navy);border-radius:999px;padding:7px 15px;font-size:14.5px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;display:flex;gap:10px;align-items:flex-start}
+.row .grow{flex:1;min-width:0}
+.row .t{font-weight:700;font-size:16.5px;color:var(--navy)}
+.row .s{font-size:13.5px;color:var(--muted);line-height:1.6;word-break:break-word}
+.row .amt{font-weight:800;font-size:17px;white-space:nowrap}
+.amt.in{color:var(--green)} .amt.out{color:var(--red)}
+.iconbtn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:15px;cursor:pointer;font-family:inherit}
+.totals{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:12px}
+.totals .line{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:15.5px}
+.totals .line b{color:var(--navy)}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:15.5px}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700}
+.badge.green{background:var(--greenbg);color:var(--green)}
+.badge.red{background:var(--redbg);color:var(--red)}
+.badge.amber{background:var(--amberbg);color:var(--amber)}
+.badge.navy{background:#e6e9f5;color:var(--navy)}
+.progress{height:10px;background:#eee5cc;border-radius:999px;overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;background:var(--gold)}
+.modal{position:fixed;inset:0;background:rgba(20,24,45,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px 26px}
+.sheet h3{margin:0 0 12px;font-size:21px;color:var(--navy)}
+label{display:block;font-size:14.5px;font-weight:700;color:var(--navy);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:13px 14px;font-size:16.5px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.btn{border:none;border-radius:14px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--navy);color:var(--gold2)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.danger{background:var(--red);color:#fff}
+.checkline{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;cursor:pointer}
+.checkline .box{width:30px;height:30px;flex:0 0 auto;border:2px solid var(--gold);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--green);background:#fff}
+.checkline.done .box{background:var(--greenbg)}
+.checkline .grow{flex:1}
+.chart{display:flex;align-items:flex-end;gap:5px;height:110px;padding:10px 4px 0;overflow-x:auto}
+.chart .col{flex:1 0 26px;text-align:center;font-size:10.5px;color:var(--muted)}
+.chart .bar{background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:6px 6px 0 0;margin:0 auto;width:20px;min-height:4px}
+.chart .bar2{background:var(--navy2)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+.sect{font-size:18px;font-weight:800;color:var(--navy);margin:20px 0 8px}
+.usdcard{background:linear-gradient(160deg,var(--navy),var(--navy2));border:1px solid var(--navy);border-radius:16px;padding:14px 15px;margin-bottom:12px;color:#fff;box-shadow:0 2px 7px rgba(24,34,64,.14)}
+.usdhead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:19px;font-weight:800;color:var(--gold2)}
+.usdvals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.usdval{background:rgba(255,255,255,.09);border:1px solid rgba(232,200,90,.35);border-radius:14px;padding:10px 8px;text-align:center}
+.usdval .lbl{font-size:13px;color:#d8dcf0}
+.usdval .v{font-size:23px;font-weight:800;color:#fff;line-height:1.35}
+.usdval .sub{font-size:12px;color:#d8dcf0}
+.usdmeta{font-size:13.5px;color:#d8dcf0;line-height:1.65;margin-top:10px}
+.usdmeta a{color:var(--gold2);font-weight:700}
+.usdconv{display:grid;grid-template-columns:1fr 28px 1fr;gap:6px;align-items:end;margin-top:6px}
+.usdconv label{color:var(--gold2);font-size:13px;margin:8px 0 3px}
+.usdconv input{padding:10px 12px;font-size:16px}
+.usdarrow{text-align:center;font-size:20px;color:var(--gold2);padding-bottom:10px}
+.usdbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.usdbtns .btn{padding:12px;font-size:16px}
+.usdbtns .btn.primary{background:var(--gold);color:var(--navy)}
+.usdbtns .btn:disabled{opacity:.55}
+.eq{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.convhint{font-size:14px;color:var(--amber);font-weight:700;min-height:22px;margin-top:5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="ic">⛪</div>
+  <h1>صندوق الكنيسة</h1>
+  <p>أمين الصندوق: وارد ومصروف وصافي حالي ودائن ومدين وسعر الدولار</p>
+</header>
+<main id="app"></main>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<footer>صندوق الكنيسة — بيانات الصندوق محفوظة على هاتف أمين الصندوق فقط، واعمل نسخة احتياطية من وقت لوقت من قسم النسخ الاحتياطي.</footer>
+<script src="app.js?v=1"></script>
+</body>
+</html>
