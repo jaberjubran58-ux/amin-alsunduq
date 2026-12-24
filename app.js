@@ -13,13 +13,27 @@ let loginUsers=[], setupDone=null, loginMsg='', applyingRemote=false;
 const ROLE_LABEL={treasurer:'أمين الصندوق',pastor:'الراعي — اطلاع فقط',assistant:'الراعي المساعد — اطلاع فقط'};
 function canWrite(){return !!(ME&&ME.role==='treasurer');}
 function session(){try{return JSON.parse(localStorage.getItem(SESSION_KEY));}catch(e){return null;}}
+/* الاتصال عبر مكتبة supabase-js الرسمية المدمجة محلياً (supabase.js)
+   كما في «أمانة السر» و«عند قدمي يسوع» الشغالين على المشروع نفسه.
+   الاتصال اليدوي السابق بـfetch وترويسة Authorization Bearer بمفتاح
+   sb_publishable_ كان يفشل في المتصفحات الحقيقية رغم نجاحه من curl.
+   لا جلسة Auth هنا: الدخول بالاسم والرمز عبر دوال fund_*، لذا تُعطَّل
+   جلسة المكتبة حتى لا تتداخل أقفالها وتخزينها مع جلسة التطبيق. */
+const sb=(typeof window!=='undefined'&&window.supabase)
+  ?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,
+    {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})
+  :null;
 async function rpc(fn,args){
-  const res=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',
-    headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
-    body:JSON.stringify(args||{})});
-  const data=await res.json().catch(()=>null);
-  if(!res.ok)throw new Error((data&&(data.message||data.error))||'تعذّر الاتصال بالخادم');
+  if(!sb)throw new Error('مكتبة الاتصال لم تُحمَّل. حدّث الصفحة وجرّب مجدداً.');
+  const{data,error}=await sb.rpc(fn,args||{});
+  if(error)throw new Error(error.message||'تعذّر الاتصال بالخادم');
   return data;
+}
+/* إظهار سبب الفشل الحقيقي بجانب التنبيه حتى يُشخَّص من لقطة واحدة */
+function connMsg(e){
+  const d=e&&e.message?String(e.message).trim():'';
+  return 'تعذّر الاتصال بالخادم. تأكد من الإنترنت وجرّب مجدداً.'
+    +(d&&d!=='تعذّر الاتصال بالخادم'?' ('+d+')':'');
 }
 function applyRemote(state,version){
   applyingRemote=true;
@@ -83,7 +97,7 @@ async function doLogin(){
     const r=await rpc('fund_login',{p_name:name.trim(),p_code:code});
     if(r&&r.ok){localStorage.setItem(SESSION_KEY,JSON.stringify({name:r.name,code}));loginMsg='';enterApp(r);}
     else{loginMsg=(r&&r.error)||'تعذّر الدخول.';render();}
-  }catch(e){loginMsg='تعذّر الاتصال بالخادم. تأكد من الإنترنت وجرّب مجدداً.';render();}
+  }catch(e){loginMsg=connMsg(e);render();}
 }
 async function doSetup(){
   const name=($('#setup-name')||{}).value||'', code=($('#setup-code')||{}).value||'',
@@ -98,7 +112,7 @@ async function doSetup(){
       setupDone=true;loginMsg='';enterApp(r);
       alert('أُنشئ حساب أمين الصندوق ✓\nمن «إدارة الحسابات» في الرئيسية أضف حساب الراعي وحساب الراعي المساعد (اطلاع فقط) وأعطِ كل واحد رمزه.');}
     else{loginMsg=(r&&r.error)||'تعذّر إنشاء الحساب.';render();}
-  }catch(e){loginMsg='تعذّر الاتصال بالخادم. تأكد من الإنترنت وجرّب مجدداً.';render();}
+  }catch(e){loginMsg=connMsg(e);render();}
 }
 function logout(){
   if(pendingSync&&!confirm('عندك تعديلات لم تُرفع بعد لانقطاع الاتصال. الخروج الآن يبقيها على الهاتف وستُرفع عند دخول أمين الصندوق مجدداً. متابعة الخروج؟'))return;
@@ -135,7 +149,7 @@ async function boot(){
   try{
     const st=await rpc('fund_status',{});
     if(st&&st.ok){setupDone=!!st.setup_done;loginUsers=st.users||[];}
-  }catch(e){setupDone=true;loginUsers=[];loginMsg='تعذّر الاتصال بالخادم. تأكد من الإنترنت ثم حدّث الصفحة.';}
+  }catch(e){setupDone=true;loginUsers=[];loginMsg=connMsg(e)+' حدّث الصفحة.';}
   const ses=session();
   if(ses&&setupDone){
     try{
@@ -846,7 +860,8 @@ function closeSheet(){$('#modal').classList.remove('open');}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeSheet();});
 
 boot();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')
+  .then(r=>r.update()).catch(()=>{});
 /* مزامنة: رفع التعديلات المعلّقة وجلب أحدث نسخة عند العودة ورجوع الاتصال وكل دقيقة */
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState!=='visible'||navigator.onLine===false)return;
