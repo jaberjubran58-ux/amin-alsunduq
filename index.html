@@ -83,6 +83,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .chart .bar{background:linear-gradient(180deg,var(--gold2),var(--gold));border-radius:6px 6px 0 0;margin:0 auto;width:20px;min-height:4px}
 .chart .bar2{background:var(--navy2)}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+footer .idea-credit{color:var(--navy);font-size:14.5px;font-weight:700;margin-bottom:4px}
+footer .idea-credit::before,footer .idea-credit::after{content:"◆";color:var(--gold);font-size:9px;vertical-align:middle;margin:0 8px}
 .sect{font-size:18px;font-weight:800;color:var(--navy);margin:20px 0 8px}
 .usdcard{background:linear-gradient(160deg,var(--navy),var(--navy2));border:1px solid var(--navy);border-radius:16px;padding:14px 15px;margin-bottom:12px;color:#fff;box-shadow:0 2px 7px rgba(24,34,64,.14)}
 .usdhead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:19px;font-weight:800;color:var(--gold2)}
@@ -112,8 +114,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
 </header>
 <main id="app"></main>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
-<footer>صندوق الكنيسة — أمين الصندوق يسجّل، والراعي والراعي المساعد يطّلعان فقط.</footer>
-<script src="supabase.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<footer><div class="idea-credit">فكرة صموئيل</div>صندوق الكنيسة — أمين الصندوق يسجّل، والراعي والراعي المساعد يطّلعان فقط.</footer>
+<script src="supabase.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
